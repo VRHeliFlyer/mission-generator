@@ -470,7 +470,11 @@ export async function generateMission(opts, progress = () => {}) {
   // description hint
   const scenePt = built.points.find((p) => ['scene', 'fire', 'area', 'drop', 'dest'].includes(p.role));
   let nearPlace = null;
-  if (scenePt) { progress('Naming the area…'); nearPlace = await nearestPlaceName(scenePt); }
+  if (scenePt) {
+    progress('Naming the area…');
+    // cosmetic only – never wait long for it
+    nearPlace = await Promise.race([nearestPlaceName(scenePt), new Promise((r) => setTimeout(() => r(null), 8000))]);
+  }
 
   // warnings
   const warnings = [...equipmentWarnings(profile, opts.equipReq)];

@@ -6,6 +6,7 @@ import { createMap } from './map.js';
 import { profileSvg } from './profile.js';
 import { buildPln, fileSlug } from './pln.js';
 import { buildKneeboard } from './kneeboard.js';
+import { buildMissionHubJson, canExport, EXPORT_SUPPORT, installNote } from './export-mmh.js';
 import { fmtLatLon } from './geo.js';
 import * as store from './storage.js';
 
@@ -182,6 +183,7 @@ function render(m) {
         <p>${esc(b.situation)}</p>
         <h4>Tasks</h4><ol>${b.tasks.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
         <h4>Notes</h4><ul>${b.notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <div id="export-note" class="muted"></div>
         ${m.warnings.length ? `<div class="warn-box">⚠ ${m.warnings.map(esc).join('<br>⚠ ')}</div>` : ''}
       </div>
       <div>
@@ -204,6 +206,14 @@ function render(m) {
   $('profile').innerHTML = profileSvg(m);
   $('btn-pln').disabled = false;
   $('btn-kneeboard').disabled = false;
+  const support = EXPORT_SUPPORT[m.type];
+  $('btn-json').disabled = $('btn-zip').disabled = !canExport(m);
+  $('btn-json').title = support === 'pending' ? 'Mission file for this type is coming soon (needs a Mission Hub sample file)'
+    : !canExport(m) ? 'Needs a Mission Hub-compatible bucket – set the profile to "Mission Hub compatible"'
+    : support === 'experimental' ? 'Experimental: built from the Miltech docs, not yet verified in the sim – please test' : 'Download the Mission Hub mission file';
+  $('export-note').innerHTML = support === 'pending' ? '⏳ Mission Hub file export for this mission type is coming soon – .pln and kneeboard are available.'
+    : !canExport(m) ? '⚠ No mission file: the simulated bucket cannot be expressed in Mission Hub yet.'
+    : support === 'experimental' ? '🧪 Mission file is experimental for this type (built from the Miltech docs, not yet tested in the sim).' : '';
   renderHistory();
 }
 
@@ -239,7 +249,7 @@ function renderInstall() {
       <li>In the sim: open Mission Hub from the toolbar → <b>My Missions</b> → pick the mission.</li>
       <li>Optional: load the <b>.pln</b> in the World Map for GPS guidance and print the <b>Kneeboard</b>.</li>
     </ol>
-    <p class="muted">Mission-file export is being built against real Mission Hub sample files. Until then you can review missions here and use the .pln and kneeboard.</p>`;
+    <p class="muted">Mission files are available for HEMS, hoist SAR, landable SAR and cargo; recon and firefighting are experimental (built from the Miltech docs); sling load follows once a Mission Hub sample file is in.</p>`;
   $('btn-copy-path').onclick = async () => {
     try { await navigator.clipboard.writeText(INSTALL_PATH_STORE); $('btn-copy-path').textContent = 'Copied ✔'; } catch { /* ignore */ }
   };
@@ -316,7 +326,29 @@ function init() {
     const w = window.open('', '_blank');
     if (w) { w.document.write(html); w.document.close(); } else download(fileSlug(state.mission) + '_kneeboard.html', html, 'text/html');
   };
-  $('btn-json').title = 'Coming next: Mission Hub file export (built against your sample files)';
+  $('btn-json').onclick = () => {
+    if (!state.mission) return;
+    try {
+      download(fileSlug(state.mission) + '.json', JSON.stringify(buildMissionHubJson(state.mission), null, 2), 'application/json');
+    } catch (e) { status(e.message, 'err'); }
+  };
+  $('btn-zip').onclick = async () => {
+    const m = state.mission;
+    if (!m) return;
+    try {
+      const slug = fileSlug(m);
+      const zip = new window.JSZip();
+      zip.file(slug + '.json', JSON.stringify(buildMissionHubJson(m), null, 2));
+      zip.file(slug + '.pln', buildPln(m));
+      zip.file(slug + '_kneeboard.html', buildKneeboard(m));
+      zip.file('INSTALL.txt', installNote(m, slug + '.json').replace(/\n/g, '\r\n'));
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = slug + '.zip'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    } catch (e) { status(e.message, 'err'); }
+  };
   renderHistory();
   renderInstall();
 }
