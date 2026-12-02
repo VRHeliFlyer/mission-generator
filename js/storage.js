@@ -8,9 +8,9 @@ const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 export function loadProfiles() {
   const saved = read(K.profiles, null);
   if (!saved) return structuredClone(DEFAULT_PROFILES);
-  // add any new default profiles
-  for (const d of DEFAULT_PROFILES) if (!saved.find((p) => p.id === d.id)) saved.push(structuredClone(d));
-  return saved;
+  // keep the user's edits, add new default profiles in their default position
+  const merged = DEFAULT_PROFILES.map((d) => saved.find((p) => p.id === d.id) || structuredClone(d));
+  return [...merged, ...saved.filter((p) => !DEFAULT_PROFILES.some((d) => d.id === p.id))];
 }
 export const saveProfiles = (p) => write(K.profiles, p);
 export function resetProfiles() { localStorage.removeItem(K.profiles); return loadProfiles(); }

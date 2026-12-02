@@ -54,6 +54,11 @@ export const DEFAULT_PROFILES = [
     equipment: { hoist: 'emulated', bucket: 'mmh', hook: true, searchlight: true, irCamera: true, scooper: false },
   },
   {
+    id: 'h125std', name: 'Airbus H125 (default, no options pack)', category: 'heli',
+    cruiseKt: 120, enduranceMin: 180,
+    equipment: { hoist: 'emulated', bucket: 'none', hook: true, searchlight: false, irCamera: false, scooper: false },
+  },
+  {
     id: 'ec135', name: 'EC135', category: 'heli',
     cruiseKt: 125, enduranceMin: 150,
     equipment: { hoist: 'emulated', bucket: 'none', hook: false, searchlight: true, irCamera: false, scooper: false },
