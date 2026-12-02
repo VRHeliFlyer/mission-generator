@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mission Generator – Miltech Mission Hub (MSFS 2024)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <div>
+        <div class="brand-title">Mission Generator</div>
+        <div class="brand-sub">for Miltech Mission Hub · MSFS 2024</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-pln" class="btn ghost" disabled>⬇ .pln</button>
+      <button id="btn-kneeboard" class="btn ghost" disabled>🗒 Kneeboard</button>
+      <button id="btn-json" class="btn primary" disabled title="Mission Hub file export">⬇ Mission file</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h3>Aircraft</h3>
+        <select id="sel-profile"></select>
+        <details id="profile-details">
+          <summary>Equipment &amp; performance</summary>
+          <div id="profile-editor" class="profile-editor"></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h3>Start</h3>
+        <div class="tabs" id="start-tabs">
+          <button data-tab="icao" class="active">ICAO</button>
+          <button data-tab="region">Region</button>
+          <button data-tab="map">Map click</button>
+        </div>
+        <div class="tab-body" data-body="icao">
+          <div class="row">
+            <input id="inp-icao" placeholder="e.g. EDJA" maxlength="8" />
+            <button id="btn-icao" class="btn small">Find</button>
+          </div>
+        </div>
+        <div class="tab-body hidden" data-body="region">
+          <select id="sel-region"></select>
+        </div>
+        <div class="tab-body hidden" data-body="map">
+          <p class="muted">Click on the map. The nearest heliport/airfield (within 15 km) becomes your base; otherwise the clicked spot is used as a field base.</p>
+        </div>
+        <div id="base-display" class="base-display muted">No base selected</div>
+      </section>
+
+      <section class="card">
+        <h3>Mission</h3>
+        <label>Type</label>
+        <select id="sel-type"></select>
+        <label>Required equipment</label>
+        <select id="sel-equip"></select>
+        <label>Length</label>
+        <div class="row">
+          <input id="inp-length" type="number" min="10" max="600" value="45" />
+          <div class="seg" id="seg-length">
+            <button data-v="time" class="active">min</button>
+            <button data-v="nm">NM</button>
+          </div>
+        </div>
+        <label>Difficulty</label>
+        <div class="seg wide" id="seg-diff">
+          <button data-v="easy">Easy</button>
+          <button data-v="normal" class="active">Normal</button>
+          <button data-v="hard">Hard</button>
+          <button data-v="expert">Expert</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Sim settings</h3>
+        <label>Weather</label>
+        <select id="sel-weather"></select>
+        <label>Time of day</label>
+        <select id="sel-time"></select>
+        <label>Start state</label>
+        <select id="sel-start"></select>
+        <label>Seed <span class="muted">(optional, reproduces a mission)</span></label>
+        <input id="inp-seed" placeholder="random" maxlength="16" />
+      </section>
+
+      <div class="gen-buttons">
+        <button id="btn-generate" class="btn primary big">Generate mission</button>
+        <button id="btn-lucky" class="btn accent big">🎲 I'm feeling lucky</button>
+        <label class="check"><input type="checkbox" id="chk-lucky-base" /> Lucky: stay at my chosen base</label>
+      </div>
+      <div id="status" class="status"></div>
+    </aside>
+
+    <main class="main">
+      <div id="map"></div>
+      <div class="panel">
+        <div class="tabs panel-tabs" id="panel-tabs">
+          <button data-tab="briefing" class="active">Briefing</button>
+          <button data-tab="legs">Route &amp; tasks</button>
+          <button data-tab="profile">Elevation</button>
+          <button data-tab="history">History</button>
+          <button data-tab="install">Install</button>
+        </div>
+        <div class="panel-body" data-body="briefing"><div id="briefing" class="empty">Generate a mission to see the briefing.</div></div>
+        <div class="panel-body hidden" data-body="legs"><div id="legs"></div></div>
+        <div class="panel-body hidden" data-body="profile"><div id="profile"></div></div>
+        <div class="panel-body hidden" data-body="history"><div id="history"></div></div>
+        <div class="panel-body hidden" data-body="install"><div id="install"></div></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

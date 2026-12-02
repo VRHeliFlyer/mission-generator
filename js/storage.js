@@ -1,0 +1,31 @@
+// localStorage persistence: aircraft profiles, mission history, last settings.
+import { DEFAULT_PROFILES } from './data.js';
+
+const K = { profiles: 'mmg.profiles', history: 'mmg.history', settings: 'mmg.settings' };
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+export function loadProfiles() {
+  const saved = read(K.profiles, null);
+  if (!saved) return structuredClone(DEFAULT_PROFILES);
+  // add any new default profiles
+  for (const d of DEFAULT_PROFILES) if (!saved.find((p) => p.id === d.id)) saved.push(structuredClone(d));
+  return saved;
+}
+export const saveProfiles = (p) => write(K.profiles, p);
+export function resetProfiles() { localStorage.removeItem(K.profiles); return loadProfiles(); }
+
+export const loadHistory = () => read(K.history, []);
+export function addHistory(m) {
+  const h = loadHistory().filter((x) => x.id !== m.id);
+  h.unshift(m);
+  write(K.history, h.slice(0, 40));
+}
+export function updateHistory(id, patch) {
+  const h = loadHistory().map((x) => (x.id === id ? { ...x, ...patch } : x));
+  write(K.history, h);
+}
+export function deleteHistory(id) { write(K.history, loadHistory().filter((x) => x.id !== id)); }
+
+export const loadSettings = () => read(K.settings, {});
+export const saveSettings = (s) => write(K.settings, s);
