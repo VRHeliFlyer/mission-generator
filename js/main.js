@@ -207,7 +207,9 @@ function render(m) {
   $('btn-pln').disabled = false;
   $('btn-kneeboard').disabled = false;
   const support = EXPORT_SUPPORT[m.type];
-  $('btn-json').disabled = $('btn-zip').disabled = !canExport(m);
+  $('btn-json').disabled = !canExport(m);
+  $('btn-zip').disabled = false;
+  $('btn-zip').title = canExport(m) ? 'Mission file + .pln + kneeboard + install note' : '.pln + kneeboard (no Mission Hub file for this mission type yet)';
   $('btn-json').title = support === 'pending' ? 'Mission file for this type is coming soon (needs a Mission Hub sample file)'
     : !canExport(m) ? 'Needs a Mission Hub-compatible bucket – set the profile to "Mission Hub compatible"'
     : support === 'experimental' ? 'Experimental: built from the Miltech docs, not yet verified in the sim – please test' : 'Download the Mission Hub mission file';
@@ -337,8 +339,9 @@ function init() {
     if (!m) return;
     try {
       const slug = fileSlug(m);
+      if (!window.JSZip) throw new Error('ZIP library could not be loaded (check the internet connection) – use the single download buttons instead.');
       const zip = new window.JSZip();
-      zip.file(slug + '.json', JSON.stringify(buildMissionHubJson(m), null, 2));
+      if (canExport(m)) zip.file(slug + '.json', JSON.stringify(buildMissionHubJson(m), null, 2));
       zip.file(slug + '.pln', buildPln(m));
       zip.file(slug + '_kneeboard.html', buildKneeboard(m));
       zip.file('INSTALL.txt', installNote(m, slug + '.json').replace(/\n/g, '\r\n'));
