@@ -1,0 +1,673 @@
+{
+  "ScenarioMetadata": {
+    "scenarioGUID": "e5695802-d4ed-4fd4-8213-ebcce9670b1a",
+    "version": "1.0.0",
+    "definitions": {
+      "MissionHubBase": "1.0.3"
+    },
+    "createdAt": "2026-12-02T20:38:10.048Z"
+  },
+  "ScenarioSettings": [
+    {
+      "definitionName": "Scenario Details",
+      "attributeMap": {
+        "Title": "Hoist Rescue: Skier Rescue",
+        "Description": "Emergency call: an injured skier off-piste in steep terrain at N47°34.89' E10°19.21'. Ground teams cannot reach the casualty. Your aircraft has no Mission Hub-compatible hoist, so land as close as safely possible and wait for the ground tea",
+        "Author": "Mission Generator",
+        "Mission Type": "automated",
+        "Allowed Aircraft Type": "All"
+      }
+    },
+    {
+      "definitionName": "Briefing",
+      "attributeMap": {
+        "Difficulty": "Normal",
+        "Estimated Duration": 46,
+        "Briefing Text": "Emergency call: an injured skier off-piste in steep terrain at N47°34.89' E10°19.21'. Ground teams cannot reach the casualty. Your aircraft has no Mission Hub-compatible hoist, so land as close as safely possible and wait for the ground team to bring the casualty aboard. Then fly to Kliniken Sonthofen.\n\nTasks:\n1. Rescue the casualty – no compatible hoist: land within 700 m of the scene and wait 90 s\n2. Fly the casualty to Kliniken Sonthofen\n3. Return to base\n\nScene: N47°34.89' E10°19.21' – 24.7 NM S of Memmingen, near Kranzegg"
+      }
+    },
+    {
+      "definitionName": "Date and Time",
+      "attributeMap": {
+        "Live Date and Time": false,
+        "Year": 2026,
+        "Month": 12,
+        "Day": 2,
+        "Hours": 16,
+        "Minutes": 0
+      }
+    },
+    {
+      "definitionName": "Environment",
+      "attributeMap": {
+        "Weather Preset": "Live Weather",
+        "Multiplayer": true,
+        "Online traffic": false,
+        "AI traffic": false,
+        "Airport traffic": true,
+        "Road traffic": true,
+        "Boat traffic": true
+      }
+    },
+    {
+      "definitionName": "Advanced",
+      "attributeMap": {
+        "Additional Script File": "",
+        "Assistance Preset": "Keep Current",
+        "Custom Weather Preset": "",
+        "Dialog Package Name": "mmg-9vyubs"
+      }
+    }
+  ],
+  "ScenarioObjects": [
+    {
+      "objectName": "Spawn",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Spawn",
+      "instanceGuid": "64b9ed21-7f87-4987-8968-e07bffdda0ad",
+      "groupIndex": 0,
+      "attributeMap": {
+        "Spawn Type": "Shutdown",
+        "Orientation": 0,
+        "Altitude": null,
+        "On Ground": true,
+        "Speed": 0,
+        "Aircraft Title 2020": "",
+        "Aircraft Title 2024": "",
+        "Aircraft Livery 2024": ""
+      },
+      "inputMap": {},
+      "outputMap": {}
+    },
+    {
+      "objectName": "Objective - Take off",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Objective",
+      "instanceGuid": "05cf8a72-81f1-4edc-af12-b11a7f325a2e",
+      "groupIndex": 1,
+      "attributeMap": {
+        "Active On Start": true,
+        "Objective Title": "Take off",
+        "Objective Icon": "Objective",
+        "Show Direction": true
+      },
+      "inputMap": {
+        "Successful": [
+          {
+            "objectGuid": "a4154b59-2e44-4e26-b3cc-65f29d17988a",
+            "nodeName": "Takeoff",
+            "connectionGuid": "4ac4f0b0-3485-4cf6-8920-881798b08392"
+          }
+        ]
+      },
+      "outputMap": {
+        "Activated": [
+          {
+            "objectGuid": "97ecafaf-0de9-47ad-a846-0cb3f684ed16",
+            "nodeName": "Play Dialog",
+            "connectionGuid": "8e1b217d-acca-4345-88e6-343549543af8"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "fa5a7d08-a771-4c5a-af19-699817722318",
+            "nodeName": "Activate",
+            "connectionGuid": "92cc9f2e-7b79-42cf-8923-7f6a7d97906f"
+          },
+          {
+            "objectGuid": "7bc2afa5-7ce4-4580-9cd3-29a13b3b0eaa",
+            "nodeName": "Activate",
+            "connectionGuid": "7113a667-bc42-4872-9044-e44a23b4ca02"
+          },
+          {
+            "objectGuid": "5d6b9171-ec32-4e15-b643-82ec6a7becc2",
+            "nodeName": "Activate",
+            "connectionGuid": "35a3620c-f645-47c5-ab39-4fd71553268d"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Takeoff Trigger - Base",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Takeoff Trigger",
+      "instanceGuid": "a4154b59-2e44-4e26-b3cc-65f29d17988a",
+      "groupIndex": 1,
+      "attributeMap": {
+        "Active On Start": true,
+        "Fire Once": true,
+        "Radius": 3000
+      },
+      "inputMap": {},
+      "outputMap": {
+        "Takeoff": [
+          {
+            "objectGuid": "05cf8a72-81f1-4edc-af12-b11a7f325a2e",
+            "nodeName": "Successful",
+            "connectionGuid": "4ac4f0b0-3485-4cf6-8920-881798b08392"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Custom Dialog - Mission Briefing",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Custom Dialog",
+      "instanceGuid": "97ecafaf-0de9-47ad-a846-0cb3f684ed16",
+      "groupIndex": 1,
+      "attributeMap": {
+        "Dialog Text": "Air Rescue 60: Emergency call: an injured skier off-piste in steep terrain at N47°34.89' E10°19.21'. Ground teams cannot reach the casualty. Your aircraft has no Mission Hub-compatible hoist, so land as close as safely possible and wait for the ground team to bring the casualty aboard. Then fly to Kliniken Sonthofen.",
+        "Dialog Sound File": ""
+      },
+      "inputMap": {
+        "Play Dialog": [
+          {
+            "objectGuid": "05cf8a72-81f1-4edc-af12-b11a7f325a2e",
+            "nodeName": "Activated",
+            "connectionGuid": "8e1b217d-acca-4345-88e6-343549543af8"
+          }
+        ]
+      },
+      "outputMap": {}
+    },
+    {
+      "objectName": "Timer Trigger - Time Limit",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Timer Trigger",
+      "instanceGuid": "fa5a7d08-a771-4c5a-af19-699817722318",
+      "groupIndex": 1,
+      "attributeMap": {
+        "Active On Start": false,
+        "Trigger Time": 4500,
+        "Show On Screen": true,
+        "Timer Title": "Time limit (75 min)"
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "05cf8a72-81f1-4edc-af12-b11a7f325a2e",
+            "nodeName": "Successful",
+            "connectionGuid": "92cc9f2e-7b79-42cf-8923-7f6a7d97906f"
+          }
+        ]
+      },
+      "outputMap": {
+        "Time elapsed": [
+          {
+            "objectGuid": "c7b59c4c-c6bc-4414-bbb6-1f9d4970fb30",
+            "nodeName": "Mission Failed",
+            "connectionGuid": "b4cdee60-cf0c-4c1b-ad22-874f1091e51c"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "End Mission - Time is up",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "End Mission",
+      "instanceGuid": "c7b59c4c-c6bc-4414-bbb6-1f9d4970fb30",
+      "groupIndex": 1,
+      "attributeMap": {
+        "End Mission Message": "Time is up – the 75 min limit has expired."
+      },
+      "inputMap": {
+        "Mission Failed": [
+          {
+            "objectGuid": "fa5a7d08-a771-4c5a-af19-699817722318",
+            "nodeName": "Time elapsed",
+            "connectionGuid": "b4cdee60-cf0c-4c1b-ad22-874f1091e51c"
+          }
+        ]
+      },
+      "outputMap": {}
+    },
+    {
+      "objectName": "Objective - Rescue (Hoist or Land)",
+      "latitude": 47.581574,
+      "longitude": 10.32014,
+      "definitionName": "Objective",
+      "instanceGuid": "7bc2afa5-7ce4-4580-9cd3-29a13b3b0eaa",
+      "groupIndex": 2,
+      "attributeMap": {
+        "Active On Start": false,
+        "Objective Title": "Rescue (Hoist or Land)",
+        "Objective Icon": "Objective",
+        "Show Direction": true
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "05cf8a72-81f1-4edc-af12-b11a7f325a2e",
+            "nodeName": "Successful",
+            "connectionGuid": "7113a667-bc42-4872-9044-e44a23b4ca02"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "9f0c4a24-69d5-4ae6-8e79-f07d7109c3db",
+            "nodeName": "Hoist completed",
+            "connectionGuid": "0d746e27-d3c9-485e-bfcc-5ef2fbc87bb1"
+          },
+          {
+            "objectGuid": "f2332834-2dac-479c-90fe-e60fb2a15a60",
+            "nodeName": "Time elapsed",
+            "connectionGuid": "b1e2d66c-ead2-4cf3-a6e9-040e208d0534"
+          }
+        ]
+      },
+      "outputMap": {
+        "Activated": [
+          {
+            "objectGuid": "9f0c4a24-69d5-4ae6-8e79-f07d7109c3db",
+            "nodeName": "Activate",
+            "connectionGuid": "fd9c871c-5905-498b-8e4a-79510097ed24"
+          },
+          {
+            "objectGuid": "5d6b9171-ec32-4e15-b643-82ec6a7becc2",
+            "nodeName": "Activate",
+            "connectionGuid": "399f41c6-7ee3-44a8-9f4e-15d605987f0e"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "58628c88-c71f-4910-ab96-0849ff47ea7a",
+            "nodeName": "Activate",
+            "connectionGuid": "4caa24e2-ecfc-4155-a507-e2ee35ba080c"
+          },
+          {
+            "objectGuid": "d930ed6f-3afc-4eee-a53a-4ab10b414f65",
+            "nodeName": "Activate",
+            "connectionGuid": "e64a89cc-cdf9-4880-b6cf-9525afd43fd4"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Rescue",
+      "latitude": 47.581574,
+      "longitude": 10.32014,
+      "definitionName": "Search and Rescue",
+      "instanceGuid": "9f0c4a24-69d5-4ae6-8e79-f07d7109c3db",
+      "groupIndex": 2,
+      "attributeMap": {
+        "Rescue Scene": "Hoist: Skier Rescue",
+        "Spawn Radius": 300,
+        "Show Direction": false,
+        "Show Flare": true,
+        "Active On Start": false
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "7bc2afa5-7ce4-4580-9cd3-29a13b3b0eaa",
+            "nodeName": "Activated",
+            "connectionGuid": "fd9c871c-5905-498b-8e4a-79510097ed24"
+          }
+        ],
+        "Deactivate": [
+          {
+            "objectGuid": "5d6b9171-ec32-4e15-b643-82ec6a7becc2",
+            "nodeName": "Landing",
+            "connectionGuid": "ee774880-809a-4532-b231-babe09866016"
+          }
+        ]
+      },
+      "outputMap": {
+        "Hoist completed": [
+          {
+            "objectGuid": "7bc2afa5-7ce4-4580-9cd3-29a13b3b0eaa",
+            "nodeName": "Successful",
+            "connectionGuid": "0d746e27-d3c9-485e-bfcc-5ef2fbc87bb1"
+          },
+          {
+            "objectGuid": "5d6b9171-ec32-4e15-b643-82ec6a7becc2",
+            "nodeName": "Deactivate",
+            "connectionGuid": "b8ac0b5b-d492-4af7-98f0-60b150b5c8cd"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Landing Trigger - Rescue Site",
+      "latitude": 47.581574,
+      "longitude": 10.32014,
+      "definitionName": "Landing Trigger",
+      "instanceGuid": "5d6b9171-ec32-4e15-b643-82ec6a7becc2",
+      "groupIndex": 2,
+      "attributeMap": {
+        "Active On Start": false,
+        "Fire Once": true,
+        "Radius": 700
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "05cf8a72-81f1-4edc-af12-b11a7f325a2e",
+            "nodeName": "Successful",
+            "connectionGuid": "35a3620c-f645-47c5-ab39-4fd71553268d"
+          },
+          {
+            "objectGuid": "7bc2afa5-7ce4-4580-9cd3-29a13b3b0eaa",
+            "nodeName": "Activated",
+            "connectionGuid": "399f41c6-7ee3-44a8-9f4e-15d605987f0e"
+          }
+        ],
+        "Deactivate": [
+          {
+            "objectGuid": "9f0c4a24-69d5-4ae6-8e79-f07d7109c3db",
+            "nodeName": "Hoist completed",
+            "connectionGuid": "b8ac0b5b-d492-4af7-98f0-60b150b5c8cd"
+          }
+        ]
+      },
+      "outputMap": {
+        "Landing": [
+          {
+            "objectGuid": "f2332834-2dac-479c-90fe-e60fb2a15a60",
+            "nodeName": "Activate",
+            "connectionGuid": "af871edd-0fb6-4379-b17e-3c855c70ccf9"
+          },
+          {
+            "objectGuid": "9f0c4a24-69d5-4ae6-8e79-f07d7109c3db",
+            "nodeName": "Deactivate",
+            "connectionGuid": "ee774880-809a-4532-b231-babe09866016"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Timer Trigger - Land & Wait (90 s)",
+      "latitude": 47.581574,
+      "longitude": 10.32014,
+      "definitionName": "Timer Trigger",
+      "instanceGuid": "f2332834-2dac-479c-90fe-e60fb2a15a60",
+      "groupIndex": 2,
+      "attributeMap": {
+        "Active On Start": false,
+        "Trigger Time": 90,
+        "Show On Screen": true,
+        "Timer Title": "Rescue Landing Wait"
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "5d6b9171-ec32-4e15-b643-82ec6a7becc2",
+            "nodeName": "Landing",
+            "connectionGuid": "af871edd-0fb6-4379-b17e-3c855c70ccf9"
+          }
+        ]
+      },
+      "outputMap": {
+        "Time elapsed": [
+          {
+            "objectGuid": "7bc2afa5-7ce4-4580-9cd3-29a13b3b0eaa",
+            "nodeName": "Successful",
+            "connectionGuid": "b1e2d66c-ead2-4cf3-a6e9-040e208d0534"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Objective - Drop-off at Hospital",
+      "latitude": 47.5082,
+      "longitude": 10.277405,
+      "definitionName": "Objective",
+      "instanceGuid": "58628c88-c71f-4910-ab96-0849ff47ea7a",
+      "groupIndex": 3,
+      "attributeMap": {
+        "Active On Start": false,
+        "Objective Title": "Drop-off at Hospital",
+        "Objective Icon": "Objective",
+        "Show Direction": true
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "7bc2afa5-7ce4-4580-9cd3-29a13b3b0eaa",
+            "nodeName": "Successful",
+            "connectionGuid": "4caa24e2-ecfc-4155-a507-e2ee35ba080c"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "5f07a98e-4883-4da6-9650-028a079c37e6",
+            "nodeName": "Time elapsed",
+            "connectionGuid": "d7f639d1-e142-484a-b50c-d2bfcffbe922"
+          }
+        ]
+      },
+      "outputMap": {
+        "Activated": [
+          {
+            "objectGuid": "d930ed6f-3afc-4eee-a53a-4ab10b414f65",
+            "nodeName": "Activate",
+            "connectionGuid": "f5156e8e-aee8-4fcd-9598-9ce7c37dd890"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "ded9a516-1c30-4acb-ac49-68479a7b44aa",
+            "nodeName": "Activate",
+            "connectionGuid": "319791ea-aa32-4dc8-98b9-be823b6aeee8"
+          },
+          {
+            "objectGuid": "4b843002-d2ca-4d5e-8260-3703f3ca3e4a",
+            "nodeName": "Activate",
+            "connectionGuid": "2c2d4f99-114c-41a1-bc94-0e8d8c9455b2"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Landing Trigger - Drop-off at Hospital",
+      "latitude": 47.5082,
+      "longitude": 10.277405,
+      "definitionName": "Landing Trigger",
+      "instanceGuid": "d930ed6f-3afc-4eee-a53a-4ab10b414f65",
+      "groupIndex": 3,
+      "attributeMap": {
+        "Active On Start": false,
+        "Fire Once": true,
+        "Radius": 600
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "7bc2afa5-7ce4-4580-9cd3-29a13b3b0eaa",
+            "nodeName": "Successful",
+            "connectionGuid": "e64a89cc-cdf9-4880-b6cf-9525afd43fd4"
+          },
+          {
+            "objectGuid": "58628c88-c71f-4910-ab96-0849ff47ea7a",
+            "nodeName": "Activated",
+            "connectionGuid": "f5156e8e-aee8-4fcd-9598-9ce7c37dd890"
+          }
+        ]
+      },
+      "outputMap": {
+        "Landing": [
+          {
+            "objectGuid": "5f07a98e-4883-4da6-9650-028a079c37e6",
+            "nodeName": "Activate",
+            "connectionGuid": "129d6c8c-ed05-4c32-ab3e-6c151ab86c47"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Timer Trigger - Drop-off at Hospital (90 s)",
+      "latitude": 47.5082,
+      "longitude": 10.277405,
+      "definitionName": "Timer Trigger",
+      "instanceGuid": "5f07a98e-4883-4da6-9650-028a079c37e6",
+      "groupIndex": 3,
+      "attributeMap": {
+        "Active On Start": false,
+        "Trigger Time": 90,
+        "Show On Screen": true,
+        "Timer Title": "Drop-off at Hospital (90 s)"
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "d930ed6f-3afc-4eee-a53a-4ab10b414f65",
+            "nodeName": "Landing",
+            "connectionGuid": "129d6c8c-ed05-4c32-ab3e-6c151ab86c47"
+          }
+        ]
+      },
+      "outputMap": {
+        "Time elapsed": [
+          {
+            "objectGuid": "58628c88-c71f-4910-ab96-0849ff47ea7a",
+            "nodeName": "Successful",
+            "connectionGuid": "d7f639d1-e142-484a-b50c-d2bfcffbe922"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Objective - Return to Base",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Objective",
+      "instanceGuid": "ded9a516-1c30-4acb-ac49-68479a7b44aa",
+      "groupIndex": 4,
+      "attributeMap": {
+        "Active On Start": false,
+        "Objective Title": "Return to Base",
+        "Objective Icon": "Objective",
+        "Show Direction": true
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "58628c88-c71f-4910-ab96-0849ff47ea7a",
+            "nodeName": "Successful",
+            "connectionGuid": "319791ea-aa32-4dc8-98b9-be823b6aeee8"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "4b843002-d2ca-4d5e-8260-3703f3ca3e4a",
+            "nodeName": "Landing",
+            "connectionGuid": "a9e2280b-7281-4466-b770-c1984a5f45fe"
+          }
+        ]
+      },
+      "outputMap": {
+        "Activated": [
+          {
+            "objectGuid": "4b843002-d2ca-4d5e-8260-3703f3ca3e4a",
+            "nodeName": "Activate",
+            "connectionGuid": "cdf47b64-22d6-4fa0-b226-54ec28c1f6bb"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "bdc813eb-4ea3-4c34-83ba-12b318c5c3df",
+            "nodeName": "Mission Successful",
+            "connectionGuid": "d41ff9e2-92eb-47ef-8e2f-539ed3c55d31"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Landing Trigger - Return to Base",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Landing Trigger",
+      "instanceGuid": "4b843002-d2ca-4d5e-8260-3703f3ca3e4a",
+      "groupIndex": 4,
+      "attributeMap": {
+        "Active On Start": false,
+        "Fire Once": true,
+        "Radius": 300
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "58628c88-c71f-4910-ab96-0849ff47ea7a",
+            "nodeName": "Successful",
+            "connectionGuid": "2c2d4f99-114c-41a1-bc94-0e8d8c9455b2"
+          },
+          {
+            "objectGuid": "ded9a516-1c30-4acb-ac49-68479a7b44aa",
+            "nodeName": "Activated",
+            "connectionGuid": "cdf47b64-22d6-4fa0-b226-54ec28c1f6bb"
+          }
+        ]
+      },
+      "outputMap": {
+        "Landing": [
+          {
+            "objectGuid": "ded9a516-1c30-4acb-ac49-68479a7b44aa",
+            "nodeName": "Successful",
+            "connectionGuid": "a9e2280b-7281-4466-b770-c1984a5f45fe"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "End Mission - Mission Successful",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "End Mission",
+      "instanceGuid": "bdc813eb-4ea3-4c34-83ba-12b318c5c3df",
+      "groupIndex": 4,
+      "attributeMap": {
+        "End Mission Message": "Mission complete. Well done, Air Rescue 60."
+      },
+      "inputMap": {
+        "Mission Successful": [
+          {
+            "objectGuid": "ded9a516-1c30-4acb-ac49-68479a7b44aa",
+            "nodeName": "Successful",
+            "connectionGuid": "d41ff9e2-92eb-47ef-8e2f-539ed3c55d31"
+          }
+        ]
+      },
+      "outputMap": {}
+    }
+  ],
+  "ScenarioRoutes": [
+    {
+      "route-1": [
+        {
+          "nameID": "EDJA",
+          "latitude": 47.9888,
+          "longitude": 10.2395,
+          "type": "U",
+          "altitude": 0
+        },
+        {
+          "nameID": "RESCUESCENE",
+          "latitude": 47.581574,
+          "longitude": 10.32014,
+          "type": "U",
+          "altitude": 0
+        },
+        {
+          "nameID": "KLINIKENSONTHOFEN",
+          "latitude": 47.5082,
+          "longitude": 10.277405,
+          "type": "U",
+          "altitude": 0
+        },
+        {
+          "nameID": "EDJA",
+          "latitude": 47.9888,
+          "longitude": 10.2395,
+          "type": "U",
+          "altitude": 0
+        }
+      ]
+    }
+  ]
+}

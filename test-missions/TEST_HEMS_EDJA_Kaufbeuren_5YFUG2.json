@@ -1,0 +1,705 @@
+{
+  "ScenarioMetadata": {
+    "scenarioGUID": "abd35c9a-58fe-48d4-b4ec-a82fbeb409b8",
+    "version": "1.0.0",
+    "definitions": {
+      "MissionHubBase": "1.0.3"
+    },
+    "createdAt": "2026-12-02T20:38:10.048Z"
+  },
+  "ScenarioSettings": [
+    {
+      "definitionName": "Scenario Details",
+      "attributeMap": {
+        "Title": "HEMS: Head-on collision between two cars",
+        "Description": "Dispatch reports a head-on collision between two cars at N47°47.48' E10°45.31'. One patient is critical and needs rapid transport. Klinikum Kaufbeuren Ostallgäu has accepted the patient.",
+        "Author": "Mission Generator",
+        "Mission Type": "automated",
+        "Allowed Aircraft Type": "All"
+      }
+    },
+    {
+      "definitionName": "Briefing",
+      "attributeMap": {
+        "Difficulty": "Normal",
+        "Estimated Duration": 38,
+        "Briefing Text": "Dispatch reports a head-on collision between two cars at N47°47.48' E10°45.31'. One patient is critical and needs rapid transport. Klinikum Kaufbeuren Ostallgäu has accepted the patient.\n\nTasks:\n1. Land at the accident site\n2. Deliver the patient to Klinikum Kaufbeuren Ostallgäu\n3. Return to base\n\nScene: N47°47.48' E10°45.31' – 23.9 NM ESE of Memmingen, near Krottenhill"
+      }
+    },
+    {
+      "definitionName": "Date and Time",
+      "attributeMap": {
+        "Live Date and Time": false,
+        "Year": 2026,
+        "Month": 12,
+        "Day": 2,
+        "Hours": 16,
+        "Minutes": 0
+      }
+    },
+    {
+      "definitionName": "Environment",
+      "attributeMap": {
+        "Weather Preset": "Live Weather",
+        "Multiplayer": true,
+        "Online traffic": false,
+        "AI traffic": false,
+        "Airport traffic": true,
+        "Road traffic": true,
+        "Boat traffic": true
+      }
+    },
+    {
+      "definitionName": "Advanced",
+      "attributeMap": {
+        "Additional Script File": "",
+        "Assistance Preset": "Keep Current",
+        "Custom Weather Preset": "",
+        "Dialog Package Name": "mmg-5yfug2"
+      }
+    }
+  ],
+  "ScenarioObjects": [
+    {
+      "objectName": "Spawn",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Spawn",
+      "instanceGuid": "00d06dd6-aa54-4a64-b8a3-f1eb4ebd6690",
+      "groupIndex": 0,
+      "attributeMap": {
+        "Spawn Type": "Shutdown",
+        "Orientation": 0,
+        "Altitude": null,
+        "On Ground": true,
+        "Speed": 0,
+        "Aircraft Title 2020": "",
+        "Aircraft Title 2024": "",
+        "Aircraft Livery 2024": ""
+      },
+      "inputMap": {},
+      "outputMap": {}
+    },
+    {
+      "objectName": "Objective - Take off",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Objective",
+      "instanceGuid": "b3d2caa4-5a51-446d-ab9b-297890e71ffe",
+      "groupIndex": 1,
+      "attributeMap": {
+        "Active On Start": true,
+        "Objective Title": "Take off",
+        "Objective Icon": "Objective",
+        "Show Direction": true
+      },
+      "inputMap": {
+        "Successful": [
+          {
+            "objectGuid": "864530eb-3bf1-4a48-adc1-6ff66db38992",
+            "nodeName": "Takeoff",
+            "connectionGuid": "8174fe69-8307-452b-99ff-31b492c813cb"
+          }
+        ]
+      },
+      "outputMap": {
+        "Activated": [
+          {
+            "objectGuid": "b84b6340-1f4e-4799-8969-0a723fb98b99",
+            "nodeName": "Play Dialog",
+            "connectionGuid": "44774bef-2c40-4b5b-88d9-98108fdd3543"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "e9aaf63a-1c4f-4018-bcb4-ab578ab13a57",
+            "nodeName": "Activate",
+            "connectionGuid": "11aa13d1-23de-4add-936d-08e48a36974e"
+          },
+          {
+            "objectGuid": "9a847d19-48bf-4b6d-853a-1d9dcd6a5dff",
+            "nodeName": "Activate",
+            "connectionGuid": "71673905-b31c-414b-a9b8-c165edb8a00d"
+          },
+          {
+            "objectGuid": "f5147696-e75b-41b1-92a9-7eaba7406555",
+            "nodeName": "Activate",
+            "connectionGuid": "91929476-8728-48ed-bef6-0f2358787e49"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Takeoff Trigger - Base",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Takeoff Trigger",
+      "instanceGuid": "864530eb-3bf1-4a48-adc1-6ff66db38992",
+      "groupIndex": 1,
+      "attributeMap": {
+        "Active On Start": true,
+        "Fire Once": true,
+        "Radius": 3000
+      },
+      "inputMap": {},
+      "outputMap": {
+        "Takeoff": [
+          {
+            "objectGuid": "b3d2caa4-5a51-446d-ab9b-297890e71ffe",
+            "nodeName": "Successful",
+            "connectionGuid": "8174fe69-8307-452b-99ff-31b492c813cb"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Custom Dialog - Mission Briefing",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Custom Dialog",
+      "instanceGuid": "b84b6340-1f4e-4799-8969-0a723fb98b99",
+      "groupIndex": 1,
+      "attributeMap": {
+        "Dialog Text": "Life Flight 47: Dispatch reports a head-on collision between two cars at N47°47.48' E10°45.31'. One patient is critical and needs rapid transport. Klinikum Kaufbeuren Ostallgäu has accepted the patient.",
+        "Dialog Sound File": ""
+      },
+      "inputMap": {
+        "Play Dialog": [
+          {
+            "objectGuid": "b3d2caa4-5a51-446d-ab9b-297890e71ffe",
+            "nodeName": "Activated",
+            "connectionGuid": "44774bef-2c40-4b5b-88d9-98108fdd3543"
+          }
+        ]
+      },
+      "outputMap": {}
+    },
+    {
+      "objectName": "Timer Trigger - Time Limit",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Timer Trigger",
+      "instanceGuid": "e9aaf63a-1c4f-4018-bcb4-ab578ab13a57",
+      "groupIndex": 1,
+      "attributeMap": {
+        "Active On Start": false,
+        "Trigger Time": 3900,
+        "Show On Screen": true,
+        "Timer Title": "Time limit (65 min)"
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "b3d2caa4-5a51-446d-ab9b-297890e71ffe",
+            "nodeName": "Successful",
+            "connectionGuid": "11aa13d1-23de-4add-936d-08e48a36974e"
+          }
+        ]
+      },
+      "outputMap": {
+        "Time elapsed": [
+          {
+            "objectGuid": "6a1700b5-710f-48c5-b169-16ffa206ca15",
+            "nodeName": "Mission Failed",
+            "connectionGuid": "17ae9f8d-6f26-49b5-9820-6e6c84ac819f"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "End Mission - Time is up",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "End Mission",
+      "instanceGuid": "6a1700b5-710f-48c5-b169-16ffa206ca15",
+      "groupIndex": 1,
+      "attributeMap": {
+        "End Mission Message": "Time is up – the 65 min limit has expired."
+      },
+      "inputMap": {
+        "Mission Failed": [
+          {
+            "objectGuid": "e9aaf63a-1c4f-4018-bcb4-ab578ab13a57",
+            "nodeName": "Time elapsed",
+            "connectionGuid": "17ae9f8d-6f26-49b5-9820-6e6c84ac819f"
+          }
+        ]
+      },
+      "outputMap": {}
+    },
+    {
+      "objectName": "Objective - Land at the accident site",
+      "latitude": 47.791288,
+      "longitude": 10.755165,
+      "definitionName": "Objective",
+      "instanceGuid": "9a847d19-48bf-4b6d-853a-1d9dcd6a5dff",
+      "groupIndex": 2,
+      "attributeMap": {
+        "Active On Start": false,
+        "Objective Title": "Land at the accident site",
+        "Objective Icon": "Objective",
+        "Show Direction": true
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "b3d2caa4-5a51-446d-ab9b-297890e71ffe",
+            "nodeName": "Successful",
+            "connectionGuid": "71673905-b31c-414b-a9b8-c165edb8a00d"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "49e5a040-b6aa-4779-9eed-ce5393e3db1f",
+            "nodeName": "Time elapsed",
+            "connectionGuid": "675e00b5-ca13-4fa4-8614-c9535089dfff"
+          }
+        ]
+      },
+      "outputMap": {
+        "Activated": [
+          {
+            "objectGuid": "f5147696-e75b-41b1-92a9-7eaba7406555",
+            "nodeName": "Activate",
+            "connectionGuid": "8068f965-abe1-4b7b-965e-9e3d3a89ab07"
+          },
+          {
+            "objectGuid": "975b2c8c-ce3c-4949-8532-4ad7905efbe0",
+            "nodeName": "Activate",
+            "connectionGuid": "b0b241e1-8a9a-4a64-bb7c-a8531c49a1b3"
+          },
+          {
+            "objectGuid": "85abeb26-fb57-456a-9d78-3572159e0c59",
+            "nodeName": "Activate",
+            "connectionGuid": "3478f2fc-f005-4cb0-93fb-d0319d96503c"
+          },
+          {
+            "objectGuid": "7ccc36c9-dee0-45dc-89e8-101b6f53adc4",
+            "nodeName": "Activate",
+            "connectionGuid": "3e57717a-633a-448a-bb90-1ce3c3171d5d"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "5d63711d-57a7-4f94-b5fd-68a1d1494d59",
+            "nodeName": "Activate",
+            "connectionGuid": "c7f6e908-2861-461b-901f-f65bcebb838a"
+          },
+          {
+            "objectGuid": "476fe8e8-8aa8-4460-9529-64d4c0fabf0e",
+            "nodeName": "Activate",
+            "connectionGuid": "7fce06ab-022e-4c7b-983f-88fba0830466"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Landing Trigger - Land at the accident site",
+      "latitude": 47.791288,
+      "longitude": 10.755165,
+      "definitionName": "Landing Trigger",
+      "instanceGuid": "f5147696-e75b-41b1-92a9-7eaba7406555",
+      "groupIndex": 2,
+      "attributeMap": {
+        "Active On Start": false,
+        "Fire Once": true,
+        "Radius": 300
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "b3d2caa4-5a51-446d-ab9b-297890e71ffe",
+            "nodeName": "Successful",
+            "connectionGuid": "91929476-8728-48ed-bef6-0f2358787e49"
+          },
+          {
+            "objectGuid": "9a847d19-48bf-4b6d-853a-1d9dcd6a5dff",
+            "nodeName": "Activated",
+            "connectionGuid": "8068f965-abe1-4b7b-965e-9e3d3a89ab07"
+          }
+        ]
+      },
+      "outputMap": {
+        "Landing": [
+          {
+            "objectGuid": "49e5a040-b6aa-4779-9eed-ce5393e3db1f",
+            "nodeName": "Activate",
+            "connectionGuid": "6eac39aa-ea54-4596-bf47-d53d532b02c7"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Timer Trigger - Land at the accident site (120 s)",
+      "latitude": 47.791288,
+      "longitude": 10.755165,
+      "definitionName": "Timer Trigger",
+      "instanceGuid": "49e5a040-b6aa-4779-9eed-ce5393e3db1f",
+      "groupIndex": 2,
+      "attributeMap": {
+        "Active On Start": false,
+        "Trigger Time": 120,
+        "Show On Screen": true,
+        "Timer Title": "Patient treatment"
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "f5147696-e75b-41b1-92a9-7eaba7406555",
+            "nodeName": "Landing",
+            "connectionGuid": "6eac39aa-ea54-4596-bf47-d53d532b02c7"
+          }
+        ]
+      },
+      "outputMap": {
+        "Time elapsed": [
+          {
+            "objectGuid": "9a847d19-48bf-4b6d-853a-1d9dcd6a5dff",
+            "nodeName": "Successful",
+            "connectionGuid": "675e00b5-ca13-4fa4-8614-c9535089dfff"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Scene Vehicle #1",
+      "latitude": 47.791389,
+      "longitude": 10.755329,
+      "definitionName": "Custom SimObject",
+      "instanceGuid": "975b2c8c-ce3c-4949-8532-4ad7905efbe0",
+      "groupIndex": 2,
+      "attributeMap": {
+        "Active On Start": false,
+        "SimObject Title": "Microsoft_Car_EUR_04_White",
+        "Is Aircraft": false,
+        "On Ground": true,
+        "Speed": 0,
+        "Altitude": 0,
+        "SimObject Category": "Ground Vehicles",
+        "Orientation": 217
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "9a847d19-48bf-4b6d-853a-1d9dcd6a5dff",
+            "nodeName": "Activated",
+            "connectionGuid": "b0b241e1-8a9a-4a64-bb7c-a8531c49a1b3"
+          }
+        ]
+      },
+      "outputMap": {}
+    },
+    {
+      "objectName": "Scene Vehicle #2",
+      "latitude": 47.791322,
+      "longitude": 10.75522,
+      "definitionName": "Custom SimObject",
+      "instanceGuid": "85abeb26-fb57-456a-9d78-3572159e0c59",
+      "groupIndex": 2,
+      "attributeMap": {
+        "Active On Start": false,
+        "SimObject Title": "Microsoft_Van_EUR",
+        "Is Aircraft": false,
+        "On Ground": true,
+        "Speed": 0,
+        "Altitude": 0,
+        "SimObject Category": "Ground Vehicles",
+        "Orientation": 242
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "9a847d19-48bf-4b6d-853a-1d9dcd6a5dff",
+            "nodeName": "Activated",
+            "connectionGuid": "3478f2fc-f005-4cb0-93fb-d0319d96503c"
+          }
+        ]
+      },
+      "outputMap": {}
+    },
+    {
+      "objectName": "Scene Vehicle #3",
+      "latitude": 47.791254,
+      "longitude": 10.75511,
+      "definitionName": "Custom SimObject",
+      "instanceGuid": "7ccc36c9-dee0-45dc-89e8-101b6f53adc4",
+      "groupIndex": 2,
+      "attributeMap": {
+        "Active On Start": false,
+        "SimObject Title": "Truck Utility Europe Medic Box",
+        "Is Aircraft": false,
+        "On Ground": true,
+        "Speed": 0,
+        "Altitude": 0,
+        "SimObject Category": "Ground Vehicles",
+        "Orientation": 217
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "9a847d19-48bf-4b6d-853a-1d9dcd6a5dff",
+            "nodeName": "Activated",
+            "connectionGuid": "3e57717a-633a-448a-bb90-1ce3c3171d5d"
+          }
+        ]
+      },
+      "outputMap": {}
+    },
+    {
+      "objectName": "Objective - Drop-off at Hospital",
+      "latitude": 47.887725,
+      "longitude": 10.609803,
+      "definitionName": "Objective",
+      "instanceGuid": "5d63711d-57a7-4f94-b5fd-68a1d1494d59",
+      "groupIndex": 3,
+      "attributeMap": {
+        "Active On Start": false,
+        "Objective Title": "Drop-off at Hospital",
+        "Objective Icon": "Objective",
+        "Show Direction": true
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "9a847d19-48bf-4b6d-853a-1d9dcd6a5dff",
+            "nodeName": "Successful",
+            "connectionGuid": "c7f6e908-2861-461b-901f-f65bcebb838a"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "f5d340cd-466f-4281-8a33-c6bbcf94029f",
+            "nodeName": "Time elapsed",
+            "connectionGuid": "507e7cbf-5144-460a-a52e-e0c7a71e9a64"
+          }
+        ]
+      },
+      "outputMap": {
+        "Activated": [
+          {
+            "objectGuid": "476fe8e8-8aa8-4460-9529-64d4c0fabf0e",
+            "nodeName": "Activate",
+            "connectionGuid": "5548dbf4-3d48-45af-a099-2e39d43d6b36"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "bc0db23b-a6d1-43fd-a1b5-38b05e385b15",
+            "nodeName": "Activate",
+            "connectionGuid": "0d00343b-d6a4-4551-b763-1c80b2225606"
+          },
+          {
+            "objectGuid": "627201ae-ca41-4df9-a37c-134daf723b45",
+            "nodeName": "Activate",
+            "connectionGuid": "db0d7740-9501-4ae9-855d-1076a9fa8622"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Landing Trigger - Drop-off at Hospital",
+      "latitude": 47.887725,
+      "longitude": 10.609803,
+      "definitionName": "Landing Trigger",
+      "instanceGuid": "476fe8e8-8aa8-4460-9529-64d4c0fabf0e",
+      "groupIndex": 3,
+      "attributeMap": {
+        "Active On Start": false,
+        "Fire Once": true,
+        "Radius": 600
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "9a847d19-48bf-4b6d-853a-1d9dcd6a5dff",
+            "nodeName": "Successful",
+            "connectionGuid": "7fce06ab-022e-4c7b-983f-88fba0830466"
+          },
+          {
+            "objectGuid": "5d63711d-57a7-4f94-b5fd-68a1d1494d59",
+            "nodeName": "Activated",
+            "connectionGuid": "5548dbf4-3d48-45af-a099-2e39d43d6b36"
+          }
+        ]
+      },
+      "outputMap": {
+        "Landing": [
+          {
+            "objectGuid": "f5d340cd-466f-4281-8a33-c6bbcf94029f",
+            "nodeName": "Activate",
+            "connectionGuid": "78f65841-a39a-4ac2-a3df-5f60404825ac"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Timer Trigger - Drop-off at Hospital (90 s)",
+      "latitude": 47.887725,
+      "longitude": 10.609803,
+      "definitionName": "Timer Trigger",
+      "instanceGuid": "f5d340cd-466f-4281-8a33-c6bbcf94029f",
+      "groupIndex": 3,
+      "attributeMap": {
+        "Active On Start": false,
+        "Trigger Time": 90,
+        "Show On Screen": true,
+        "Timer Title": "Drop-off at Hospital (90 s)"
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "476fe8e8-8aa8-4460-9529-64d4c0fabf0e",
+            "nodeName": "Landing",
+            "connectionGuid": "78f65841-a39a-4ac2-a3df-5f60404825ac"
+          }
+        ]
+      },
+      "outputMap": {
+        "Time elapsed": [
+          {
+            "objectGuid": "5d63711d-57a7-4f94-b5fd-68a1d1494d59",
+            "nodeName": "Successful",
+            "connectionGuid": "507e7cbf-5144-460a-a52e-e0c7a71e9a64"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Objective - Return to Base",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Objective",
+      "instanceGuid": "bc0db23b-a6d1-43fd-a1b5-38b05e385b15",
+      "groupIndex": 4,
+      "attributeMap": {
+        "Active On Start": false,
+        "Objective Title": "Return to Base",
+        "Objective Icon": "Objective",
+        "Show Direction": true
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "5d63711d-57a7-4f94-b5fd-68a1d1494d59",
+            "nodeName": "Successful",
+            "connectionGuid": "0d00343b-d6a4-4551-b763-1c80b2225606"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "627201ae-ca41-4df9-a37c-134daf723b45",
+            "nodeName": "Landing",
+            "connectionGuid": "af0a198f-6179-47a5-813c-9d878b085830"
+          }
+        ]
+      },
+      "outputMap": {
+        "Activated": [
+          {
+            "objectGuid": "627201ae-ca41-4df9-a37c-134daf723b45",
+            "nodeName": "Activate",
+            "connectionGuid": "54558004-7f20-480b-99c2-be90b6f33486"
+          }
+        ],
+        "Successful": [
+          {
+            "objectGuid": "879ed145-cbca-42ff-9415-128017a83de2",
+            "nodeName": "Mission Successful",
+            "connectionGuid": "980b2047-4f00-4128-bd08-1fa21c32938c"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "Landing Trigger - Return to Base",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "Landing Trigger",
+      "instanceGuid": "627201ae-ca41-4df9-a37c-134daf723b45",
+      "groupIndex": 4,
+      "attributeMap": {
+        "Active On Start": false,
+        "Fire Once": true,
+        "Radius": 300
+      },
+      "inputMap": {
+        "Activate": [
+          {
+            "objectGuid": "5d63711d-57a7-4f94-b5fd-68a1d1494d59",
+            "nodeName": "Successful",
+            "connectionGuid": "db0d7740-9501-4ae9-855d-1076a9fa8622"
+          },
+          {
+            "objectGuid": "bc0db23b-a6d1-43fd-a1b5-38b05e385b15",
+            "nodeName": "Activated",
+            "connectionGuid": "54558004-7f20-480b-99c2-be90b6f33486"
+          }
+        ]
+      },
+      "outputMap": {
+        "Landing": [
+          {
+            "objectGuid": "bc0db23b-a6d1-43fd-a1b5-38b05e385b15",
+            "nodeName": "Successful",
+            "connectionGuid": "af0a198f-6179-47a5-813c-9d878b085830"
+          }
+        ]
+      }
+    },
+    {
+      "objectName": "End Mission - Mission Successful",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "definitionName": "End Mission",
+      "instanceGuid": "879ed145-cbca-42ff-9415-128017a83de2",
+      "groupIndex": 4,
+      "attributeMap": {
+        "End Mission Message": "Mission complete. Well done, Life Flight 47."
+      },
+      "inputMap": {
+        "Mission Successful": [
+          {
+            "objectGuid": "bc0db23b-a6d1-43fd-a1b5-38b05e385b15",
+            "nodeName": "Successful",
+            "connectionGuid": "980b2047-4f00-4128-bd08-1fa21c32938c"
+          }
+        ]
+      },
+      "outputMap": {}
+    }
+  ],
+  "ScenarioRoutes": [
+    {
+      "route-1": [
+        {
+          "nameID": "EDJA",
+          "latitude": 47.9888,
+          "longitude": 10.2395,
+          "type": "U",
+          "altitude": 0
+        },
+        {
+          "nameID": "ACCIDENTSITE",
+          "latitude": 47.791288,
+          "longitude": 10.755165,
+          "type": "U",
+          "altitude": 0
+        },
+        {
+          "nameID": "KLINIKUMKAUFBEURENOS",
+          "latitude": 47.887725,
+          "longitude": 10.609803,
+          "type": "U",
+          "altitude": 0
+        },
+        {
+          "nameID": "EDJA",
+          "latitude": 47.9888,
+          "longitude": 10.2395,
+          "type": "U",
+          "altitude": 0
+        }
+      ]
+    }
+  ]
+}
