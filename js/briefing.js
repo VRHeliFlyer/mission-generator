@@ -67,7 +67,7 @@ export function writeBriefing(m, rng) {
   const sim = [
     `Weather: ${label(WEATHER, m.weather)}`,
     `Time of day: ${label(TIME_OF_DAY, m.timeOfDay)}`,
-    `Start: ${label(START_STATES, m.startState)} at ${m.base.name}${m.base.icao ? ` (${m.base.icao})` : ''}`,
+    `Start: ${label(START_STATES, m.startState)} at ${m.base.name}${m.base.icao ? ` (${m.base.icao})` : ''}${m.spawn ? ` – ${m.spawn.label}` : ''}`,
     `Aircraft: ${m.profileName}`,
   ];
   return {

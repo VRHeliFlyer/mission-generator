@@ -2,7 +2,7 @@
 // Object structure mirrors real Mission Hub files (see samples/): every object has an
 // instanceGuid; links are stored on both ends (outputMap on the sender, inputMap on the
 // receiver) and share one connectionGuid.
-import { fmtLatLon, destination } from './geo.js';
+import { fmtLatLon, destination, distNm } from './geo.js';
 
 // 'ok' = objects verified against real Mission Hub files (samples/).
 // 'experimental' = objects built from the official Miltech docs, not yet seen in a sample.
@@ -76,13 +76,17 @@ export function buildMissionHubJson(m) {
   const showDir = m.hint !== 'description';
 
   // --- start: spawn, take-off objective, take-off trigger, briefing dialog
-  b.add('Spawn', 'Spawn', base, {
+  // Spawn on a parking spot/helipad found in OSM – the aerodrome reference point is often the runway.
+  const spawnAt = m.spawn ? { lat: m.spawn.lat, lon: m.spawn.lon } : base;
+  // Landing back at base counts anywhere on the airfield, not only at the reference point.
+  const baseRadiusM = Math.round(Math.min(2500, Math.max(1000, m.spawn ? distNm(base, m.spawn) * 1852 + 500 : 1000)) / 50) * 50;
+  b.add('Spawn', 'Spawn', spawnAt, {
     'Spawn Type': 'Shutdown', Orientation: 0, Altitude: null, 'On Ground': true, Speed: 0,
     'Aircraft Title 2020': '', 'Aircraft Title 2024': '', 'Aircraft Livery 2024': '',
   });
   b.group = 1;
-  const takeoffObj = b.objective('Take off', base, true, true);
-  const takeoffTrig = b.add('Takeoff Trigger', 'Takeoff Trigger - Base', base, { 'Active On Start': true, 'Fire Once': true, Radius: 3000 });
+  const takeoffObj = b.objective('Take off', spawnAt, true, true);
+  const takeoffTrig = b.add('Takeoff Trigger', 'Takeoff Trigger - Base', spawnAt, { 'Active On Start': true, 'Fire Once': true, Radius: 3000 });
   b.link(takeoffTrig, 'Takeoff', takeoffObj, 'Successful');
   const brief = b.dialog('Mission Briefing', base, `${m.briefing.callsign}: ${m.briefing.situation}`);
   b.link(takeoffObj, 'Activated', brief, 'Play Dialog');
@@ -132,7 +136,7 @@ export function buildMissionHubJson(m) {
       addVehicles(obj, p, 3);
     } else if (t.kind === 'land') {
       const isHosp = p.role === 'hospital';
-      landStage(isHosp ? 'Drop-off at Hospital' : 'Patient handover at base', p, isHosp ? 600 : 800, 90, isHosp ? 'Drop-off at Hospital (90 s)' : 'Handover (90 s)');
+      landStage(isHosp ? 'Drop-off at Hospital' : 'Patient handover at base', p, isHosp ? 600 : baseRadiusM, 90, isHosp ? 'Drop-off at Hospital (90 s)' : 'Handover (90 s)');
     } else if (t.kind === 'hoist') {
       stage();
       const obj = b.objective('Rescue (Hoist or Land)', p, showDir);
@@ -178,7 +182,7 @@ export function buildMissionHubJson(m) {
       b.link(ff, 'Fires extinguished', obj, 'Successful');
       prev = obj;
     } else if (t.kind === 'land_final') {
-      landStage(t.at === 'base' ? 'Return to Base' : `Land at ${p.name}`, p, Math.max(300, t.radiusM), 0);
+      landStage(t.at === 'base' ? 'Return to Base' : `Land at ${p.name}`, p, t.at === 'base' ? Math.max(baseRadiusM, t.radiusM) : Math.max(300, t.radiusM), 0);
     } else {
       throw new Error(`Mission Hub export for "${t.kind}" is not available yet.`);
     }

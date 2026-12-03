@@ -1,7 +1,7 @@
 // Leaflet map with OSM / topo / satellite layers and mission drawing.
 /* global L */
 
-const ICONS = { base: '🏠', scene: '✚', hospital: 'H', water: '💧', fire: '🔥', area: '🔍', target: '◎', pickup: '📦', drop: '⬇', dest: '✈' };
+const ICONS = { base: '🏠', scene: '✚', hospital: 'H', water: '💧', fire: '🔥', area: '🔍', target: '◎', pickup: '📦', drop: '⬇', dest: '✈', spawn: 'P' };
 const AREA_COLORS = { search: '#a855f7', fire: '#f97316' };
 
 export function createMap(el, onClick) {
@@ -55,6 +55,10 @@ export function createMap(el, onClick) {
       for (const p of m.points) {
         const tip = `<b>${p.name}</b><br>${p.role}${p.elevFt != null ? ` · ${p.elevFt.toLocaleString('en')} ft` : ''}${p.desc ? '<br>' + p.desc : ''}`;
         L.marker([p.lat, p.lon], { icon: icon(p.role) }).bindTooltip(tip).addTo(missionLayer);
+      }
+      if (m.spawn) {
+        L.marker([m.spawn.lat, m.spawn.lon], { icon: icon('spawn') })
+          .bindTooltip(`<b>Mission start</b><br>${m.spawn.label}`).addTo(missionLayer);
       }
       map.fitBounds(L.latLngBounds(latlngs).pad(0.15));
     },

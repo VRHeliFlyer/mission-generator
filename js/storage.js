@@ -1,7 +1,7 @@
 // localStorage persistence: aircraft profiles, mission history, last settings.
 import { DEFAULT_PROFILES } from './data.js';
 
-const K = { profiles: 'mmg.profiles', history: 'mmg.history', settings: 'mmg.settings' };
+const K = { profiles: 'mmg.profiles', history: 'mmg.history', settings: 'mmg.settings', spawns: 'mmg.spawns' };
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
@@ -29,3 +29,11 @@ export function deleteHistory(id) { write(K.history, loadHistory().filter((x) =>
 
 export const loadSettings = () => read(K.settings, {});
 export const saveSettings = (s) => write(K.settings, s);
+
+// spawn spots found in OSM, cached per base + aircraft category (only successful finds)
+export const cachedSpawn = (key) => read(K.spawns, {})[key];
+export function cacheSpawn(key, spot) {
+  const all = read(K.spawns, {});
+  all[key] = spot;
+  write(K.spawns, all);
+}

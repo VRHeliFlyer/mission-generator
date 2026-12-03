@@ -1,24 +1,34 @@
 // Static data: regions, aircraft profiles, difficulty, mission types, weather.
 
 // Curated heli-friendly regions for "I'm feeling lucky" and the region picker.
-// Base coordinates are approximate airport/heliport reference points.
+// Base coordinates are approximate airport/heliport reference points. `spawn` holds
+// OSM-derived helipad/parking spots (per aircraft category) for the Mission Hub spawn;
+// bases without one get a live lookup at generation time.
 export const REGIONS = [
   { id: 'allgaeu', name: 'Allgäu & Bavarian Alps', country: 'DE', terrain: ['mountain', 'forest', 'water'], alpine: true,
-    base: { icao: 'EDJA', name: 'Memmingen', lat: 47.9888, lon: 10.2395 } },
+    base: { icao: 'EDJA', name: 'Memmingen', lat: 47.9888, lon: 10.2395,
+      spawn: { heli: { lat: 47.986353, lon: 10.236684, kind: 'helipad', label: "helipad" }, plane: { lat: 47.988979, lon: 10.233417, kind: 'parking', label: "parking position 1" } } } },
   { id: 'bodensee', name: 'Lake Constance', country: 'DE/CH/AT', terrain: ['water', 'forest'], alpine: false,
-    base: { icao: 'EDNY', name: 'Friedrichshafen', lat: 47.6713, lon: 9.5115 } },
+    base: { icao: 'EDNY', name: 'Friedrichshafen', lat: 47.6713, lon: 9.5115,
+      spawn: { heli: { lat: 47.674541, lon: 9.51029, kind: 'helipad', label: "helipad" }, plane: { lat: 47.672127, lon: 9.519975, kind: 'parking', label: "parking position 206" } } } },
   { id: 'blackforest', name: 'Black Forest', country: 'DE', terrain: ['forest', 'mountain'], alpine: false,
-    base: { icao: 'EDTF', name: 'Freiburg', lat: 48.0228, lon: 7.8325 } },
+    base: { icao: 'EDTF', name: 'Freiburg', lat: 48.0228, lon: 7.8325,
+      spawn: { heli: { lat: 48.020702, lon: 7.836329, kind: 'helipad', label: "helipad" }, plane: { lat: 48.022682, lon: 7.835006, kind: 'apron', label: "apron" } } } },
   { id: 'tyrol', name: 'Tyrol / Inn Valley', country: 'AT', terrain: ['mountain', 'forest'], alpine: true,
-    base: { icao: 'LOWI', name: 'Innsbruck', lat: 47.2602, lon: 11.3439 } },
+    base: { icao: 'LOWI', name: 'Innsbruck', lat: 47.2602, lon: 11.3439,
+      spawn: { heli: { lat: 47.257295, lon: 11.3455, kind: 'apron', label: "apron" }, plane: { lat: 47.257295, lon: 11.3455, kind: 'apron', label: "apron" } } } },
   { id: 'valais', name: 'Valais / Rhône Valley', country: 'CH', terrain: ['mountain'], alpine: true,
-    base: { icao: 'LSGS', name: 'Sion', lat: 46.2196, lon: 7.3268 } },
+    base: { icao: 'LSGS', name: 'Sion', lat: 46.2196, lon: 7.3268,
+      spawn: { heli: { lat: 46.218167, lon: 7.327189, kind: 'helipad', label: "helipad \"Parking Heli 72\"" }, plane: { lat: 46.218317, lon: 7.328245, kind: 'parking', label: "parking position E" } } } },
   { id: 'zermatt', name: 'Zermatt & Matterhorn', country: 'CH', terrain: ['mountain'], alpine: true,
-    base: { icao: 'LSEZ', name: 'Zermatt Heliport', lat: 46.0294, lon: 7.7531 } },
+    base: { icao: 'LSEZ', name: 'Zermatt Heliport', lat: 46.0294, lon: 7.7531,
+      spawn: { heli: { lat: 46.029439, lon: 7.753133, kind: 'helipad', label: "helipad" }, plane: { lat: 46.029277, lon: 7.75331, kind: 'apron', label: "apron" } } } },
   { id: 'montblanc', name: 'Mont Blanc / Haute-Savoie', country: 'FR', terrain: ['mountain', 'forest'], alpine: true,
-    base: { icao: 'LFHM', name: 'Megève Altiport', lat: 45.8208, lon: 6.6522 } },
+    base: { icao: 'LFHM', name: 'Megève Altiport', lat: 45.8208, lon: 6.6522,
+      spawn: { plane: { lat: 45.820075, lon: 6.650525, kind: 'apron', label: "apron" } } } },
   { id: 'dolomites', name: 'Dolomites', country: 'IT', terrain: ['mountain', 'forest'], alpine: true,
-    base: { icao: 'LIPB', name: 'Bolzano', lat: 46.4602, lon: 11.3264 } },
+    base: { icao: 'LIPB', name: 'Bolzano', lat: 46.4602, lon: 11.3264,
+      spawn: { plane: { lat: 46.462517, lon: 11.328215, kind: 'parking', label: "parking position 201" } } } },
   { id: 'corsica', name: 'Corsica', country: 'FR', terrain: ['mountain', 'forest', 'coast'], alpine: false,
     base: { icao: 'LFKJ', name: 'Ajaccio', lat: 41.9236, lon: 8.8029 } },
   { id: 'highlands', name: 'Scottish Highlands', country: 'GB', terrain: ['mountain', 'water', 'coast'], alpine: false,

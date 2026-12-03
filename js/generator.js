@@ -3,8 +3,9 @@
 import { DIFFICULTY, MISSION_TYPES, REGIONS, WEATHER, ALLOWANCE } from './data.js';
 import { makeRng, newSeed } from './rng.js';
 import { distNm, bearing, destination, interpolate, mToFt, compass } from './geo.js';
-import { findFeatures, nearestPlaceName, elevations } from './osm.js';
+import { findFeatures, nearestPlaceName, elevations, findSpawnSpot } from './osm.js';
 import { writeBriefing } from './briefing.js';
+import { cachedSpawn, cacheSpawn } from './storage.js';
 
 export class GenError extends Error {}
 
@@ -429,6 +430,20 @@ export async function generateMission(opts, progress = () => {}) {
   if (opts.lengthMode === 'nm') routeTarget = opts.lengthValue;
   else routeTarget = Math.max(5, ((opts.lengthValue - typeAllowance) * profile.cruiseKt) / 60);
 
+  // parking spot for the Mission Hub spawn (never the runway); cosmetic → capped wait
+  // order: curated region data → earlier find (localStorage) → live OSM lookup
+  const spawnKey = `${base.lat.toFixed(4)},${base.lon.toFixed(4)}|${profile.category}`;
+  const preset = base.spawn || (base.icao && REGIONS.find((r) => r.base.icao === base.icao)?.base.spawn);
+  let spawn = preset && profile.category in preset ? preset[profile.category] : cachedSpawn(spawnKey);
+  if (spawn === undefined) {
+    progress('Finding a parking spot at the base…');
+    spawn = await Promise.race([
+      findSpawnSpot(base, profile.category).catch((e) => { console.warn(e); return null; }),
+      new Promise((r) => setTimeout(() => r(null), 25000)),
+    ]);
+    if (spawn) cacheSpawn(spawnKey, spawn);
+  }
+
   const ctx = { base, region, rng, routeTarget, diff, difficulty, profile, progress };
   progress('Building mission…');
   const built = await BUILDERS[typeId](ctx);
@@ -482,6 +497,7 @@ export async function generateMission(opts, progress = () => {}) {
   if (estMinutes + 20 > profile.enduranceMin) warnings.push(`Estimated ${estMinutes} min + 20 min reserve exceeds the ${profile.enduranceMin} min endurance – plan a refuel.`);
   const deviation = opts.lengthMode === 'time' ? (estMinutes - opts.lengthValue) / opts.lengthValue : (routeNm - opts.lengthValue) / opts.lengthValue;
   if (Math.abs(deviation) > 0.35) warnings.push(`The mission came out ${deviation > 0 ? 'longer' : 'shorter'} than requested (real-world places didn't fit better) – regenerate for another layout.`);
+  if (!spawn) warnings.push('No helipad or parking area found for the base – Mission Hub will spawn you at the airport reference point, which can be on the runway. Taxi or air-taxi clear before starting the mission work, or regenerate to retry the lookup.');
   const hosp = built.points.find((p) => p.role === 'hospital');
   if (hosp && !hosp.helipad) warnings.push('The hospital has no charted helipad – check the scenery and pick a landing spot nearby.');
 
@@ -493,7 +509,7 @@ export async function generateMission(opts, progress = () => {}) {
     difficulty, difficultyLabel: diff.label, lz: diff.lz, hint: diff.hint,
     profileId: profile.id, profileName: profile.name, category: profile.category, cruiseKt: profile.cruiseKt,
     regionName: region?.name || null,
-    base, weather, timeOfDay, startState: opts.startState,
+    base: (({ spawn: _s, ...b }) => b)(base), spawn: spawn || null, weather, timeOfDay, startState: opts.startState,
     points: built.points, areas: built.areas, tasks: built.tasks, route: built.route, legs,
     routeNm: Math.round(routeNm * 10) / 10, estMinutes, timeLimitMin,
     fuelMin: estMinutes + 20, maxTerrainFt: Math.round(maxTerrainFt),
