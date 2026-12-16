@@ -137,15 +137,22 @@ export function buildMissionHubJson(m) {
     } else if (t.kind === 'land') {
       const isHosp = p.role === 'hospital';
       landStage(isHosp ? 'Drop-off at Hospital' : 'Patient handover at base', p, isHosp ? 600 : baseRadiusM, 90, isHosp ? 'Drop-off at Hospital (90 s)' : 'Handover (90 s)');
-    } else if (t.kind === 'hoist') {
+    } else if (t.kind === 'hoist' || t.kind === 'sar_land') {
+      // Search and Rescue object spawns the casualty (hiker, skier, boat, car) at `victim`;
+      // the objective marker sits on the briefed search area. Done by hoisting
+      // (Hoist completed) or by landing near the casualty and waiting.
       stage();
-      const obj = b.objective('Rescue (Hoist or Land)', p, showDir);
-      const sar = b.add('Search and Rescue', 'Rescue', p, {
-        'Rescue Scene': `Hoist: ${t.scene}`, 'Spawn Radius': Math.max(1, Math.round(t.spawnRadiusM)),
+      const v = t.victim || p;
+      const hoist = t.kind === 'hoist';
+      const scene = hoist ? t.scene : 'Hiker Rescue';
+      const alt = hoist ? t.landAlternative : { radiusM: 250, waitS: 90 };
+      const obj = b.objective(hoist ? 'Rescue (Hoist or Land)' : 'Find and land at the hiker', p, showDir);
+      const sar = b.add('Search and Rescue', hoist ? 'Rescue' : 'Rescue - Injured hiker', v, {
+        'Rescue Scene': `Hoist: ${scene}`, 'Spawn Radius': hoist ? Math.max(1, Math.round(t.spawnRadiusM || 0)) : 1, // landable hiker: exactly at `victim`
         'Show Direction': t.showDirection, 'Show Flare': t.flare, 'Active On Start': false,
       });
-      const trig = b.landing('Rescue Site', p, t.landAlternative.radiusM);
-      const timer = b.timer(`Land & Wait (${t.landAlternative.waitS} s)`, p, t.landAlternative.waitS, 'Rescue Landing Wait');
+      const trig = b.landing(hoist ? 'Rescue Site' : 'Hiker', v, alt.radiusM);
+      const timer = b.timer(`Land & Wait (${alt.waitS} s)`, v, alt.waitS, hoist ? 'Rescue Landing Wait' : 'Patient loading');
       b.link(prev, 'Successful', obj, 'Activate');
       b.link(prev, 'Successful', trig, 'Activate');
       b.link(obj, 'Activated', sar, 'Activate');
@@ -153,12 +160,10 @@ export function buildMissionHubJson(m) {
       b.link(sar, 'Hoist completed', obj, 'Successful');
       b.link(sar, 'Hoist completed', trig, 'Deactivate');
       b.link(trig, 'Landing', timer, 'Activate');
-      b.link(trig, 'Landing', sar, 'Deactivate');
+      if (hoist) b.link(trig, 'Landing', sar, 'Deactivate'); // landable hiker stays visible while loading
       b.link(timer, 'Time elapsed', obj, 'Successful');
-      if (t.scene === 'Roadside Accident') addVehicles(obj, p, 3);
+      if (scene === 'Roadside Accident') addVehicles(obj, v, 3);
       prev = obj;
-    } else if (t.kind === 'sar_land') {
-      landStage('Find and land at the hiker', p, Math.max(250, Math.min(600, t.spawnRadiusM || 250)), 90, 'Patient loading (90 s)', showDir);
     } else if (t.kind === 'overflight') {
       stage();
       const obj = b.objective(`Overfly: ${p.name}`, p, showDir);

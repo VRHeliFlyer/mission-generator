@@ -124,6 +124,16 @@ async function findHospital(scene, base, targetRemainingNm, rng) {
   return null;
 }
 
+// Search area: the casualty sits at `scene` (a real trail/road/water point); the
+// briefed area is centred somewhere else so it must be searched for. Mission Hub
+// then spawns the casualty exactly at `victim` (Spawn Radius ≈ 1 m).
+function searchArea(scene, spawnR, rng) {
+  const victim = { lat: scene.lat, lon: scene.lon };
+  if (!spawnR) return { center: scene, victim };
+  const off = (rng.range(0.3, 0.75) * spawnR) / 1852;
+  return { center: { ...scene, ...destination(victim, rng.range(0, 360), off) }, victim };
+}
+
 function pt(id, role, name, p, extra = {}) {
   return { id, role, name, lat: p.lat, lon: p.lon, ...extra };
 }
@@ -187,19 +197,21 @@ async function buildSarHoist(ctx) {
   const hosp = await findHospital(scene, base, routeTarget - distNm(base, scene), rng);
   const spawnR = Math.round(rng.range(...diff.spawnRadiusM) / 50) * 50;
   const emulated = profile.equipment.hoist !== 'mmh';
+  // water scenes: keep the casualty on the open water centre point
+  const { center, victim } = kind === 'water' ? { center: scene, victim: { lat: scene.lat, lon: scene.lon } } : searchArea(scene, spawnR, rng);
   const points = [
     pt('base', 'base', base.name, base, { icao: base.icao }),
-    pt('scene', 'scene', kind === 'water' ? (scene.name || 'Rescue area (water)') : 'Rescue scene', scene),
+    pt('scene', 'scene', kind === 'water' ? (scene.name || 'Rescue area (water)') : 'Rescue scene', center),
   ];
   if (hosp) points.push(pt('hospital', 'hospital', hosp.name, hosp, { helipad: hosp.helipad, desc: hosp.desc }));
   const areas = spawnR > 0 ? [{ role: 'search', at: 'scene', radiusM: spawnR, label: 'Casualty somewhere in this area' }] : [];
   const tasks = [
     {
       kind: 'hoist', at: 'scene', mode: emulated ? 'emulated' : 'mmh', scene: sceneName,
-      spawnRadiusM: spawnR, showDirection: diff.showDirection, flare: diff.flare,
+      victim, spawnRadiusM: kind === 'water' ? spawnR : 0, showDirection: diff.showDirection, flare: diff.flare,
       // Fallback proven in Mission Hub files: land near the scene and wait (Landing Trigger + Timer).
-      landAlternative: { radiusM: 700, waitS: 90 },
-      label: emulated ? 'Rescue the casualty – no compatible hoist: land within 700 m of the scene and wait 90 s' : 'Hoist the casualty aboard (or land within 700 m and wait 90 s)',
+      landAlternative: { radiusM: 300, waitS: 90 },
+      label: emulated ? 'Find the casualty – no compatible hoist: land within 300 m of them and wait 90 s' : 'Find the casualty and hoist them aboard (or land within 300 m and wait 90 s)',
       minutes: ALLOWANCE.hoist + (spawnR / 1000) * ALLOWANCE.hoistSearchPerKm,
     },
     hosp
@@ -231,14 +243,15 @@ async function buildSarLand(ctx) {
   ctx.progress('Looking for a hospital…');
   const hosp = await findHospital(scene, base, routeTarget - distNm(base, scene), rng);
   const spawnR = Math.round(rng.range(...diff.spawnRadiusM) / 50) * 50;
+  const { center, victim } = searchArea(scene, spawnR, rng);
   const points = [
     pt('base', 'base', base.name, base, { icao: base.icao }),
-    pt('scene', 'scene', 'Injured hiker', scene, { lz: true }),
+    pt('scene', 'scene', spawnR ? 'Hiker search area' : 'Injured hiker', center, { lz: true }),
   ];
   if (hosp) points.push(pt('hospital', 'hospital', hosp.name, hosp, { helipad: hosp.helipad, desc: hosp.desc }));
   const areas = spawnR > 0 ? [{ role: 'search', at: 'scene', radiusM: spawnR, label: 'Hiker last reported in this area' }] : [];
   const tasks = [
-    { kind: 'sar_land', at: 'scene', spawnRadiusM: spawnR, showDirection: diff.showDirection, flare: diff.flare,
+    { kind: 'sar_land', at: 'scene', victim, spawnRadiusM: spawnR, showDirection: diff.showDirection, flare: diff.flare,
       label: 'Find the hiker and land next to them', minutes: ALLOWANCE.landScene + (spawnR / 1000) * ALLOWANCE.hoistSearchPerKm },
     hosp
       ? { kind: 'land', at: 'hospital', radiusM: 150, label: `Fly the patient to ${hosp.name}`, minutes: ALLOWANCE.hospital }
