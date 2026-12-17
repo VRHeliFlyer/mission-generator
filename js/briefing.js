@@ -36,7 +36,7 @@ function situation(m, s) {
         (s.emulated ? 'Your aircraft has no Mission Hub-compatible hoist, so land as close as safely possible and wait for the ground team to bring the casualty aboard.' : 'Hoist the casualty aboard.') +
         (s.hospital ? ` Then fly to ${s.hospital.name}.` : ' Then return to base.');
     case 'sar_land':
-      return `A hiker${s.trail ? ` on the ${s.trail}` : ''} reports ${s.injury} and cannot walk out. Last known position ${where}. Find them, land as close as safely possible and bring them to ` +
+      return `A hiker${s.trail ? ` on the ${s.trail}` : ''} reports ${s.injury} and cannot walk out. Last known position ${where}. Find them, land within 250 m and wait 90 s while the crew walks them aboard – no hoist or hover needed (ignore Mission Hub's hoist prompt). Then bring them to ` +
         (s.hospital ? `${s.hospital.name}.` : 'base.');
     case 'fire':
       return `A ${s.fires > 3 ? 'fast-spreading' : 'developing'} wildfire with ${s.fires} active spot fire${s.fires > 1 ? 's' : ''} has been reported ${where}. ` +

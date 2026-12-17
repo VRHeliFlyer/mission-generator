@@ -146,7 +146,7 @@ export function buildMissionHubJson(m) {
       const hoist = t.kind === 'hoist';
       const scene = hoist ? t.scene : 'Hiker Rescue';
       const alt = hoist ? t.landAlternative : { radiusM: 250, waitS: 90 };
-      const obj = b.objective(hoist ? 'Rescue (Hoist or Land)' : 'Find and land at the hiker', p, showDir);
+      const obj = b.objective(hoist ? 'Rescue (Hoist or Land)' : 'Land next to the hiker (no hoist)', p, showDir);
       const sar = b.add('Search and Rescue', hoist ? 'Rescue' : 'Rescue - Injured hiker', v, {
         'Rescue Scene': `Hoist: ${scene}`, 'Spawn Radius': hoist ? Math.max(1, Math.round(t.spawnRadiusM || 0)) : 1, // landable hiker: exactly at `victim`
         'Show Direction': t.showDirection, 'Show Flare': t.flare, 'Active On Start': false,
@@ -157,10 +157,15 @@ export function buildMissionHubJson(m) {
       b.link(prev, 'Successful', trig, 'Activate');
       b.link(obj, 'Activated', sar, 'Activate');
       b.link(obj, 'Activated', trig, 'Activate');
-      b.link(sar, 'Hoist completed', obj, 'Successful');
-      b.link(sar, 'Hoist completed', trig, 'Deactivate');
+      if (hoist) {
+        b.link(sar, 'Hoist completed', obj, 'Successful');
+        b.link(sar, 'Hoist completed', trig, 'Deactivate');
+      }
       b.link(trig, 'Landing', timer, 'Activate');
-      if (hoist) b.link(trig, 'Landing', sar, 'Deactivate'); // landable hiker stays visible while loading
+      // Remove the Search and Rescue object (and its own hover/hoist prompt): on landing for
+      // hoist missions, after the loading wait for the landable hiker (stays visible meanwhile).
+      if (hoist) b.link(trig, 'Landing', sar, 'Deactivate');
+      else b.link(timer, 'Time elapsed', sar, 'Deactivate');
       b.link(timer, 'Time elapsed', obj, 'Successful');
       if (scene === 'Roadside Accident') addVehicles(obj, v, 3);
       prev = obj;

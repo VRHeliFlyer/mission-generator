@@ -252,7 +252,7 @@ async function buildSarLand(ctx) {
   const areas = spawnR > 0 ? [{ role: 'search', at: 'scene', radiusM: spawnR, label: 'Hiker last reported in this area' }] : [];
   const tasks = [
     { kind: 'sar_land', at: 'scene', victim, spawnRadiusM: spawnR, showDirection: diff.showDirection, flare: diff.flare,
-      label: 'Find the hiker and land next to them', minutes: ALLOWANCE.landScene + (spawnR / 1000) * ALLOWANCE.hoistSearchPerKm },
+      label: 'Find the hiker, land within 250 m and wait 90 s (no hoist)', minutes: ALLOWANCE.landScene + (spawnR / 1000) * ALLOWANCE.hoistSearchPerKm },
     hosp
       ? { kind: 'land', at: 'hospital', radiusM: 150, label: `Fly the patient to ${hosp.name}`, minutes: ALLOWANCE.hospital }
       : { kind: 'land', at: 'base', radiusM: 300, label: 'Bring the patient back to base', minutes: ALLOWANCE.hospital },
